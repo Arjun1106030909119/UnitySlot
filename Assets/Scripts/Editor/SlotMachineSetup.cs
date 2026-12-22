@@ -105,8 +105,7 @@ namespace UnitySlot.Editor
             CanvasScaler scaler = canvasObj.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             canvasObj.AddComponent<GraphicRaycaster>();
 
             Font uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -116,21 +115,24 @@ namespace UnitySlot.Editor
             StretchFull(bgImg.rectTransform);
             bgImg.raycastTarget = false;
 
-            // Top Bar
-            RectTransform topBar = CreateRect("TopBar", canvasObj.transform, new Vector2(0f, 470f), new Vector2(1760f, 96f));
+            // Top Bar (anchored to Top-Center so it never clips on 16:10 / 960x600 WebGL)
+            RectTransform topBar = CreateRect("TopBar", canvasObj.transform, new Vector2(0f, -18f), new Vector2(1760f, 92f));
+            topBar.anchorMin = new Vector2(0.5f, 1f);
+            topBar.anchorMax = new Vector2(0.5f, 1f);
+            topBar.pivot = new Vector2(0.5f, 1f);
             Image titleBadge = CreateImage("TitleBadge", topBar, middleBox);
             titleBadge.rectTransform.anchoredPosition = new Vector2(-560f, 0f);
-            titleBadge.rectTransform.sizeDelta = new Vector2(460f, 88f);
+            titleBadge.rectTransform.sizeDelta = new Vector2(460f, 84f);
             Text titleTxt = CreateText("TitleText", titleBadge.transform, "LUCKY 777 SLOTS", uiFont, 32, TextAnchor.MiddleCenter, new Color(1f, 0.85f, 0.25f));
             StretchFull(titleTxt.rectTransform, 14f);
 
-            Button paytableBtn = CreateLabeledBoxButton("PaytableButton", topBar, new Vector2(360f, 0f), new Vector2(210f, 80f), middleBox, uiFont, "PAYTABLE", 24, Color.white, out _);
-            Button soundBtn = CreateLabeledBoxButton("SoundToggleButton", topBar, new Vector2(585f, 0f), new Vector2(210f, 80f), middleBox, uiFont, "SOUND: ON", 24, new Color(0.55f, 1f, 0.7f), out Text soundLabelTxt);
-            Button resetBtn = CreateLabeledBoxButton("ResetButton", topBar, new Vector2(795f, 0f), new Vector2(175f, 80f), middleBox, uiFont, "RESET", 24, new Color(1f, 0.7f, 0.5f), out _);
+            Button paytableBtn = CreateLabeledBoxButton("PaytableButton", topBar, new Vector2(360f, 0f), new Vector2(210f, 78f), middleBox, uiFont, "PAYTABLE", 24, Color.white, out _);
+            Button soundBtn = CreateLabeledBoxButton("SoundToggleButton", topBar, new Vector2(585f, 0f), new Vector2(210f, 78f), middleBox, uiFont, "SOUND: ON", 24, new Color(0.55f, 1f, 0.7f), out Text soundLabelTxt);
+            Button resetBtn = CreateLabeledBoxButton("ResetButton", topBar, new Vector2(795f, 0f), new Vector2(175f, 78f), middleBox, uiFont, "RESET", 24, new Color(1f, 0.7f, 0.5f), out _);
 
-            // Centerpiece Slot Machine Cabinet (exact slot-machine4_0 size: 617 x 624, scaled 1.14x)
-            RectTransform cabinetRoot = CreateRect("SlotMachineCabinet", canvasObj.transform, new Vector2(0f, 42f), new Vector2(617f, 624f));
-            cabinetRoot.localScale = new Vector3(1.14f, 1.14f, 1f);
+            // Centerpiece Slot Machine Cabinet (exact slot-machine4_0 size: 617 x 624, scaled 1.08x)
+            RectTransform cabinetRoot = CreateRect("SlotMachineCabinet", canvasObj.transform, new Vector2(0f, 12f), new Vector2(617f, 624f));
+            cabinetRoot.localScale = new Vector3(1.08f, 1.08f, 1f);
 
             // Exact reel window offsets relative to slot-machine4_0 center (444.5, 312)
             Vector2[] reelOffsets =
@@ -192,8 +194,11 @@ namespace UnitySlot.Editor
             Text statusText = CreateText("StatusText", statusBanner.transform, "PRESS SPIN OR PULL LEVER!", uiFont, 22, TextAnchor.MiddleCenter, new Color(1f, 0.94f, 0.72f));
             StretchFull(statusText.rectTransform, 14f);
 
-            // Bottom Control Deck
-            RectTransform controlDeck = CreateRect("ControlDeck", canvasObj.transform, new Vector2(0f, -430f), new Vector2(1600f, 136f));
+            // Bottom Control Deck (anchored to Bottom-Center so it never clips on any aspect ratio)
+            RectTransform controlDeck = CreateRect("ControlDeck", canvasObj.transform, new Vector2(0f, 22f), new Vector2(1600f, 132f));
+            controlDeck.anchorMin = new Vector2(0.5f, 0f);
+            controlDeck.anchorMax = new Vector2(0.5f, 0f);
+            controlDeck.pivot = new Vector2(0.5f, 0f);
 
             Text balanceValTxt = CreateStatBox("BalancePanel", controlDeck, new Vector2(-520f, 0f), new Vector2(320f, 116f), middleBox, uiFont, "BALANCE", "$1,000", new Color(0.45f, 1f, 0.65f));
 
