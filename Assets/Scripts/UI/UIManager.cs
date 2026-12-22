@@ -74,7 +74,7 @@ namespace UnitySlot.UI
             if (betIncreaseButton != null) betIncreaseButton.onClick.AddListener(() => OnBetIncreasePressed?.Invoke());
             if (soundToggleButton != null) soundToggleButton.onClick.AddListener(() => OnSoundTogglePressed?.Invoke());
 
-            if (paytableButton != null) paytableButton.onClick.AddListener(() => SetPaytableOpen(true));
+            if (paytableButton != null) paytableButton.onClick.AddListener(TogglePaytable);
             if (closePaytableButton != null) closePaytableButton.onClick.AddListener(() => SetPaytableOpen(false));
             if (resetButton != null) resetButton.onClick.AddListener(() => SetConfirmPopupOpen(true));
             if (confirmYesButton != null) confirmYesButton.onClick.AddListener(HandleConfirmYes);
@@ -180,6 +180,12 @@ namespace UnitySlot.UI
                 StopCoroutine(_leverCoroutine);
             }
             _leverCoroutine = StartCoroutine(LeverRoutine());
+        }
+
+        public void TogglePaytable()
+        {
+            bool isCurrentlyOpen = paytablePopup != null && paytablePopup.activeSelf;
+            SetPaytableOpen(!isCurrentlyOpen);
         }
 
         public void SetPaytableOpen(bool isOpen)
