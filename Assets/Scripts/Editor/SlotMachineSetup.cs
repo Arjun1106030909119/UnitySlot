@@ -21,12 +21,24 @@ namespace UnitySlot.Editor
     /// Builds SymbolData assets, Reel prefab, and the complete playable SlotMachine.unity scene
     /// with pixel-accurate cabinet/lever/reel alignment and all Inspector references wired.
     /// </summary>
+    [InitializeOnLoad]
     public static class SlotMachineSetup
     {
         private const string ArtFolder = "Assets/Slot Machine/Slot Machine/";
         private const string ScenePath = "Assets/Scenes/SlotMachine.unity";
         private const string ScriptableObjectsFolder = "Assets/ScriptableObjects/";
         private const string PrefabsFolder = "Assets/Prefabs/";
+
+        static SlotMachineSetup()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (!File.Exists(PrefabsFolder + "Reel.prefab") && !EditorApplication.isPlayingOrWillChangePlaymode)
+                {
+                    BuildCompleteGame();
+                }
+            };
+        }
 
         [MenuItem("Slot Machine/Build Complete Slot Machine Game", false, 1)]
         public static void BuildCompleteGame()

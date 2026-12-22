@@ -49,6 +49,7 @@ namespace UnitySlot.Slot
             }
 
             CurrentCenterSymbol = _slotSymbols[_centerSlotIndex];
+            ApplyRowFocusDimming();
         }
 
         public void StartSpin(SymbolData targetSymbol, float duration, Action onStopped)
@@ -174,6 +175,7 @@ namespace UnitySlot.Slot
 
             IsSpinning = false;
             _spinCoroutine = null;
+            ApplyRowFocusDimming();
             onStopped?.Invoke();
         }
 
@@ -212,6 +214,19 @@ namespace UnitySlot.Slot
                 {
                     symbolImages[i].color = Color.white;
                 }
+            }
+            ApplyRowFocusDimming();
+        }
+
+        private void ApplyRowFocusDimming()
+        {
+            if (symbolImages == null) return;
+            for (int i = 0; i < symbolImages.Length; i++)
+            {
+                if (symbolImages[i] == null) continue;
+                symbolImages[i].color = (i == _centerSlotIndex)
+                    ? Color.white
+                    : new Color(0.76f, 0.78f, 0.86f, 0.85f);
             }
         }
 
