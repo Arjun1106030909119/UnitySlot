@@ -4,7 +4,7 @@ A browser-playable 2D casino-style 3-reel slot machine game built with **Unity 6
 
 ---
 
-## 1. Project Overview
+## 1. Game Overview
 
 Lucky 777 Slots is a 3-reel, 3-row-visible classic arcade slot machine with a single center horizontal payline. Outcomes are pre-calculated using weighted `UnityEngine.Random` before each spin begins, ensuring the animated reel stops always match the evaluated payout.
 
@@ -29,7 +29,7 @@ Lucky 777 Slots is a 3-reel, 3-row-visible classic arcade slot machine with a si
 
 ---
 
-## 3. Features
+## 3. Bonus Features
 
 - **3-Reel Vertical Scrolling**: `RectMask2D`-clipped reel strips with anticipation kick, smooth acceleration, `EaseOutBack` mechanical stop bounce, staggered reel stopping, and center-row focus dimming.
 - **Deterministic Outcome Mapping**: Weighted RNG selects outcomes prior to spin animation so visual results always match payout calculations.
@@ -116,7 +116,7 @@ UnitySlot/
 
 ---
 
-## 9. Development Approach
+## 9. Thought Process / Development Approach
 
 1. **Asset Inspection & Layout**: Audited all supplied sprites and `.meta` slice rects to align the 3 reel windows, cabinet bezel, and animated lever accurately.
 2. **Modular Architecture**: Separated RNG/win rules (`WinCalculator`, `SymbolData`), economy (`PayoutManager`), reel animation (`ReelController`), UI (`UIManager`), audio (`AudioManager`), and orchestration (`GameManager`).
